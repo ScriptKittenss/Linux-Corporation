@@ -1,0 +1,101 @@
+[
+  {
+    "name": "CapCut Pro — 1 Month",
+    "slug": "capcut-pro-1-month",
+    "href": "/tools/capcut-pro-1-month.html",
+    "image": "/uploads/CapCut-feature-1791032382500.webp",
+    "category": "Video & Editing",
+    "categoryHref": "/categories/video-editing.html",
+    "price": 450,
+    "blurb": "Unlock CapCut Pro for 1 month with 1,200 AI credits, premium video editing tools, AI features and creative assets. Full warranty included!",
+    "plans": [
+      {
+        "name": "🎬 CapCut Pro — 1 Month | 1,200 Credits",
+        "price": 450,
+        "duration": "1 Month"
+      },
+      {
+        "name": "CapCut Pro — 1 Month (1,600 Credits)",
+        "price": 600,
+        "duration": "1 Month"
+      }
+    ]
+  },
+  {
+    "name": "CapCut Pro — 6 Months Private Account",
+    "slug": "capcut-pro-6-months-private-account",
+    "href": "/tools/capcut-pro-6-months-private-account.html",
+    "image": "/uploads/CapCut-feature-1790803150123.webp",
+    "category": "Video & Editing",
+    "categoryHref": "/categories/video-editing.html",
+    "price": 3000,
+    "blurb": "CapCut Pro private account with 6-month access, delivered with email, password, ID and OTP link. Full warranty support included.",
+    "plans": []
+  },
+  {
+    "name": "CapCut Pro — 7 Days",
+    "slug": "capcut-pro-7-days",
+    "href": "/tools/capcut-pro-7-days.html",
+    "image": "/uploads/CapCut-feature-1790859868994.webp",
+    "category": "Video & Editing",
+    "categoryHref": "/categories/video-editing.html",
+    "price": 60,
+    "blurb": "Unlock premium CapCut editing tools, effects, templates & AI features for 7 days.",
+    "plans": []
+  },
+  {
+    "name": "ChatGPT Business",
+    "slug": "ChatGPT-Business",
+    "href": "/tools/ChatGPT-Business.html",
+    "image": "/uploads/download-1790669910669.png",
+    "category": "AI Tools",
+    "categoryHref": "/categories/ai-tools.html",
+    "price": 4600,
+    "blurb": "ChatGPT Business 1-Month access with activation on your own email, smart billing cycle, and full warranty.",
+    "plans": []
+  },
+  {
+    "name": "Gemini Pro — 18 Months",
+    "slug": "gemini-pro-18-months",
+    "href": "/tools/gemini-pro-18-months.html",
+    "image": "/uploads/google-gemini-new-rainbow-colours-1790798389617.jpg",
+    "category": "AI Tools",
+    "categoryHref": "/categories/ai-tools.html",
+    "price": 200,
+    "blurb": "Google AI Pro / Gemini Pro access for 18 months, activated through your own Gmail account via a dedicated activation link.",
+    "plans": []
+  },
+  {
+    "name": "Muse AI — 30 Days",
+    "slug": "muse-ai-30-days",
+    "href": "/tools/muse-ai-30-days.html",
+    "image": "/uploads/image-1200x550_1_-1790864413767-1mxuxgy.png",
+    "category": "AI Tools",
+    "categoryHref": "/categories/ai-tools.html",
+    "price": 400,
+    "blurb": "Powerful AI agent for automation, research, content creation and multi-tasking.",
+    "plans": []
+  },
+  {
+    "name": "NordVPN — 3 Month Pre-Made Account",
+    "slug": "nordvpn-3-month-pre-made-account",
+    "href": "/tools/nordvpn-3-month-pre-made-account.html",
+    "image": "/uploads/NordVPN-Logo-1790802209864.png",
+    "category": "Other Tools",
+    "categoryHref": "/categories/other-tools.html",
+    "price": 600,
+    "blurb": "3-month NordVPN pre-made account with ready-to-use login credentials. Email and password are provided after purchase.",
+    "plans": []
+  },
+  {
+    "name": "Notion Education Plus — 1 Year",
+    "slug": "notion-education-plus-1-year",
+    "href": "/tools/notion-education-plus-1-year.html",
+    "image": "/uploads/notion-symbol-1790800635826.png",
+    "category": "Productivity",
+    "categoryHref": "/categories/productivity.html",
+    "price": 450,
+    "blurb": "Get a 12-month Notion Education Plus account with premium education features, ready-to-use access, and email change support.",
+    "plans": []
+  }
+]
