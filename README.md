@@ -25,3 +25,4 @@ Then visit http://127.0.0.1:5500/
 - `serve.py` — local static server
 - `site.css`, `site.js` — shared styles and scripts
 - `uploads/` — uploaded assets
+- `_next/` — leftover snapshot assets that are still live: 1 CSS file + 6 woff2 fonts referenced by the pages, plus the optimizer logo image `serve.py` uses as its `/logo.png` fallback. The other 49 unreferenced build outputs were pruned on 2026-11-29; do not delete or blanket-ignore `_next/` — the site serves these 8 files.
