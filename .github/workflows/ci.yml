@@ -1,0 +1,82 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '*.py'
+      - '*.js'
+      - '*.html'
+      - 'catalog.json'
+      - 'categories/**'
+      - 'tools/**'
+      - '_next/**'
+      - '.github/workflows/ci.yml'
+  pull_request:
+    paths:
+      - '*.py'
+      - '*.js'
+      - '*.html'
+      - 'catalog.json'
+      - 'categories/**'
+      - 'tools/**'
+      - '_next/**'
+      - '.github/workflows/ci.yml'
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+      - name: Syntax-check Python and JS
+        run: |
+          python3 -m py_compile serve.py build_static.py
+          node --check site.js
+          echo "serve.py, build_static.py, site.js parse"
+      - name: Validate catalog and local references
+        run: |
+          python3 - <<'PY'
+          import glob, json, os, posixpath, re, sys, urllib.parse
+          json.load(open('catalog.json'))
+          missing = []
+          for html in glob.glob('**/*.html', recursive=True):
+              text = open(html, encoding='utf-8', errors='replace').read()
+              for ref in re.findall(r'(?:src|href)="([^"]+)"', text):
+                  if ref.startswith(('http://', 'https://', '//', '#',
+                                     'mailto:', 'data:', 'javascript:')):
+                      continue
+                  target = urllib.parse.unquote(
+                      ref.split('#')[0].split('?')[0])
+                  if not target:
+                      continue
+                  if target.startswith('/'):
+                      resolved = target.lstrip('/')
+                  else:
+                      resolved = posixpath.normpath(posixpath.join(
+                          posixpath.dirname(html), target))
+                  if not os.path.exists(resolved):
+                      missing.append(f'{html} -> {ref}')
+          # The 8 _next files are live (1 css + 6 fonts + serve.py logo
+          # fallback); losing one breaks styling/fonts/logo silently.
+          live_next = [
+              '_next/image.url_2Flogo.png_w_3840_q_75.png',
+              '_next/static/css/bab30b7a6bad10d3.css',
+              '_next/static/media/0484562807a97172-s.p.woff2',
+              '_next/static/media/4c285fdca692ea22-s.p.woff2',
+              '_next/static/media/7db6c35d839a711c-s.p.woff2',
+              '_next/static/media/8888a3826f4a3af4-s.p.woff2',
+              '_next/static/media/b957ea75a84b6ea7-s.p.woff2',
+              '_next/static/media/eafabf029ad39a43-s.p.woff2',
+          ]
+          for path in live_next:
+              if not os.path.exists(path):
+                  missing.append(path + ' (live _next file missing)')
+          if missing:
+              print('BROKEN REFERENCES:', *missing, sep='\n  ')
+              sys.exit(1)
+          print('catalog.json parses; all local references exist; '
+                'live _next files present')
+          PY
