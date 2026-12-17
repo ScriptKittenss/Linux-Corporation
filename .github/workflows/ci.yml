@@ -68,7 +68,7 @@ jobs:
               '_next/static/media/4c285fdca692ea22-s.p.woff2',
               '_next/static/media/7db6c35d839a711c-s.p.woff2',
               '_next/static/media/8888a3826f4a3af4-s.p.woff2',
-              '_next/static/media/b957ea75a84b3af4-s.p.woff2',
+              '_next/static/media/b957ea75a84b6ea7-s.p.woff2',
               '_next/static/media/eafabf029ad39a43-s.p.woff2',
           ]
           for path in live_next:
